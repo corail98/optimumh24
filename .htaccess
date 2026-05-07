@@ -1,0 +1,214 @@
+# =============================================================
+# OptimumH24 — Apache .htaccess
+# Redirections 301 depuis les URLs Wix indexées
+# + Configuration sécurité / performance
+# =============================================================
+
+Options -Indexes
+RewriteEngine On
+
+# =============================================================
+# 1. HTTPS enforcement
+# =============================================================
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# www → non-www (ou inverse — adapter selon DNS)
+# RewriteCond %{HTTP_HOST} ^www\.optimumh24\.com [NC]
+# RewriteRule ^ https://optimumh24.com%{REQUEST_URI} [L,R=301]
+
+# =============================================================
+# 2. REDIRECTIONS 301 — URLs Wix indexées → nouveau site
+# =============================================================
+# Format Wix observé : pages à la racine, slugs sans extension,
+# parfois suffixe "-1" sur les doublons de titre.
+
+# ── Accueil ──────────────────────────────────────────────────
+# (déjà sur /, pas de redirect nécessaire)
+
+# ── Programmes ───────────────────────────────────────────────
+Redirect 301 /nos-programmes                /programmes/
+Redirect 301 /nos-programmes/               /programmes/
+Redirect 301 /programmes-1                  /programmes/
+Redirect 301 /nos-services-1                /services/
+
+# Page perte de poids
+Redirect 301 /perte-de-poids                /programmes/perte-de-poids.html
+Redirect 301 /perte-de-poids/               /programmes/perte-de-poids.html
+Redirect 301 /programme-perte-de-poids      /programmes/perte-de-poids.html
+Redirect 301 /minceur                       /programmes/perte-de-poids.html
+
+# Page contrôle du poids
+Redirect 301 /controle-de-poids             /programmes/controle-de-poids.html
+Redirect 301 /controle-de-poids/            /programmes/controle-de-poids.html
+Redirect 301 /contr%C3%B4le-de-poids        /programmes/controle-de-poids.html
+Redirect 301 /maintien-poids                /programmes/controle-de-poids.html
+
+# Page nutrition sportive
+Redirect 301 /nutrition-sportive            /programmes/nutrition-sportive.html
+Redirect 301 /nutrition-sportive/           /programmes/nutrition-sportive.html
+Redirect 301 /sport                         /programmes/nutrition-sportive.html
+Redirect 301 /nutrition-sport               /programmes/nutrition-sportive.html
+
+# Page WeDo
+Redirect 301 /wedo-transformation           /programmes/wedo-transformation.html
+Redirect 301 /wedo-transformation/          /programmes/wedo-transformation.html
+Redirect 301 /wedo                          /programmes/wedo-transformation.html
+Redirect 301 /challenge-wedo                /programmes/wedo-transformation.html
+Redirect 301 /wedo-challenge                /programmes/wedo-transformation.html
+
+# ── Services ─────────────────────────────────────────────────
+Redirect 301 /nos-services                  /services/
+Redirect 301 /nos-services/                 /services/
+Redirect 301 /services-1                    /services/
+
+# Bilan forme
+Redirect 301 /bilan-forme                   /services/bilan-forme.html
+Redirect 301 /bilan-forme/                  /services/bilan-forme.html
+Redirect 301 /bilan-bien-etre               /services/bilan-forme.html
+Redirect 301 /bilan                         /services/bilan-forme.html
+
+# Coaching à distance
+Redirect 301 /coaching-a-distance           /services/coaching-a-distance.html
+Redirect 301 /coaching-a-distance/          /services/coaching-a-distance.html
+Redirect 301 /coaching                      /services/coaching-a-distance.html
+Redirect 301 /coaching-distance             /services/coaching-a-distance.html
+
+# Team Member VIP
+Redirect 301 /team-member-vip               /services/team-member-vip.html
+Redirect 301 /team-member-vip/              /services/team-member-vip.html
+Redirect 301 /membre-vip                    /services/team-member-vip.html
+Redirect 301 /vip                           /services/team-member-vip.html
+
+# ── Boutique ─────────────────────────────────────────────────
+Redirect 301 /shop                          /boutique/
+Redirect 301 /shop/                         /boutique/
+Redirect 301 /boutique-1                    /boutique/
+Redirect 301 /produits                      /boutique/
+Redirect 301 /produits/                     /boutique/
+Redirect 301 /nos-produits                  /boutique/
+
+# ── Blog ─────────────────────────────────────────────────────
+Redirect 301 /blog                          /blog/
+Redirect 301 /actualites                    /blog/
+Redirect 301 /actualites/                   /blog/
+Redirect 301 /conseils                      /blog/
+Redirect 301 /conseils/                     /blog/
+
+# ── Pages statiques ──────────────────────────────────────────
+Redirect 301 /about                         /a-propos.html
+Redirect 301 /about/                        /a-propos.html
+Redirect 301 /qui-sommes-nous               /a-propos.html
+Redirect 301 /qui-sommes-nous/              /a-propos.html
+Redirect 301 /a-propos                      /a-propos.html
+
+Redirect 301 /contact                       /contact.html
+Redirect 301 /contact/                      /contact.html
+Redirect 301 /contact-1                     /contact.html
+Redirect 301 /nous-contacter                /contact.html
+
+Redirect 301 /faq                           /faq.html
+Redirect 301 /faq/                          /faq.html
+Redirect 301 /questions-frequentes          /faq.html
+
+Redirect 301 /rejoindre                     /rejoindre-equipe.html
+Redirect 301 /rejoindre-equipe              /rejoindre-equipe.html
+Redirect 301 /rejoindre-equipe/             /rejoindre-equipe.html
+Redirect 301 /devenir-distributeur          /rejoindre-equipe.html
+Redirect 301 /distributeur                  /rejoindre-equipe.html
+Redirect 301 /opportunite                   /rejoindre-equipe.html
+
+Redirect 301 /mentions-legales              /mentions-legales.html
+Redirect 301 /mentions-legales/             /mentions-legales.html
+Redirect 301 /legal                         /mentions-legales.html
+
+Redirect 301 /politique-de-confidentialite  /politique-confidentialite.html
+Redirect 301 /confidentialite               /politique-confidentialite.html
+Redirect 301 /rgpd                          /politique-confidentialite.html
+
+# ── Articles de blog Wix (format /post/slug) ─────────────────
+# Wix utilise le format /post/[slug] pour les articles de blog
+RewriteRule ^post/(.+)$ /blog/article.html?slug=$1 [L,R=301]
+RewriteRule ^blog/([^/]+)/?$ /blog/article.html?slug=$1 [L,R=301,QSA]
+
+# =============================================================
+# 3. TRAILING SLASH normalisation
+# Retire le slash final pour les fichiers .html (sauf dossiers)
+# =============================================================
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+# =============================================================
+# 4. Clean URLs (.html optionnel)
+# Permet d'accéder à /faq sans extension
+# =============================================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^.]+)$ $1.html [L]
+
+# =============================================================
+# 5. SECURITY HEADERS
+# =============================================================
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# =============================================================
+# 6. CACHE CONTROL
+# =============================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # CSS / JS — 1 an (versionnés via nom de fichier idéalement)
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 year"
+  # Images
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  # Fonts
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType font/woff                 "access plus 1 year"
+  # HTML — pas de cache agressif
+  ExpiresByType text/html                 "access plus 0 seconds"
+</IfModule>
+
+# Disable ETags
+FileETag None
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+
+# =============================================================
+# 7. COMPRESSION
+# =============================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json text/xml image/svg+xml
+</IfModule>
+
+# =============================================================
+# 8. CUSTOM ERROR PAGES
+# =============================================================
+ErrorDocument 404 /404.html
+ErrorDocument 403 /index.html
+
+# =============================================================
+# NOTE NETLIFY / CLOUDFLARE PAGES :
+# Si vous déployez sur Netlify ou Cloudflare Pages, ce fichier
+# .htaccess n'est pas lu. Utilisez à la place :
+#   - Netlify : _redirects (ou netlify.toml [[redirects]])
+#   - Cloudflare Pages : _redirects (même syntaxe)
+#
+# Exemple équivalent pour _redirects Netlify :
+#   /nos-programmes  /programmes/  301
+#   /perte-de-poids  /programmes/perte-de-poids.html  301
+#   /post/:slug      /blog/article.html?slug=:slug  301
+# =============================================================

@@ -1,0 +1,73 @@
+# ============================================================
+# Netlify / Cloudflare Pages _redirects
+# Équivalent du .htaccess — 301 depuis URLs Wix indexées
+# ============================================================
+
+# HTTPS → géré automatiquement par Netlify/Cloudflare
+
+# ── Programmes ──────────────────────────────────────────────
+/nos-programmes                 /programmes/                            301
+/programmes-1                   /programmes/                            301
+/perte-de-poids                 /programmes/perte-de-poids.html         301
+/programme-perte-de-poids       /programmes/perte-de-poids.html         301
+/minceur                        /programmes/perte-de-poids.html         301
+/controle-de-poids              /programmes/controle-de-poids.html      301
+/maintien-poids                 /programmes/controle-de-poids.html      301
+/nutrition-sportive             /programmes/nutrition-sportive.html     301
+/sport                          /programmes/nutrition-sportive.html     301
+/wedo-transformation            /programmes/wedo-transformation.html    301
+/wedo                           /programmes/wedo-transformation.html    301
+/challenge-wedo                 /programmes/wedo-transformation.html    301
+/wedo-challenge                 /programmes/wedo-transformation.html    301
+
+# ── Services ────────────────────────────────────────────────
+/nos-services                   /services/                              301
+/services-1                     /services/                              301
+/nos-services-1                 /services/                              301
+/bilan-forme                    /services/bilan-forme.html              301
+/bilan-bien-etre                /services/bilan-forme.html              301
+/bilan                          /services/bilan-forme.html              301
+/coaching-a-distance            /services/coaching-a-distance.html      301
+/coaching                       /services/coaching-a-distance.html      301
+/team-member-vip                /services/team-member-vip.html          301
+/membre-vip                     /services/team-member-vip.html          301
+/vip                            /services/team-member-vip.html          301
+
+# ── Boutique ────────────────────────────────────────────────
+/shop                           /boutique/                              301
+/boutique-1                     /boutique/                              301
+/produits                       /boutique/                              301
+/nos-produits                   /boutique/                              301
+
+# ── Blog ────────────────────────────────────────────────────
+/blog                           /blog/                                  301
+/actualites                     /blog/                                  301
+/conseils                       /blog/                                  301
+# Articles Wix format /post/[slug]
+/post/:slug                     /blog/article.html?slug=:slug           301
+
+# ── Pages statiques ─────────────────────────────────────────
+/about                          /a-propos.html                          301
+/qui-sommes-nous                /a-propos.html                          301
+/a-propos                       /a-propos.html                          301
+/contact                        /contact.html                           301
+/contact-1                      /contact.html                           301
+/nous-contacter                 /contact.html                           301
+/faq                            /faq.html                               301
+/questions-frequentes           /faq.html                               301
+/rejoindre-equipe               /rejoindre-equipe.html                  301
+/devenir-distributeur           /rejoindre-equipe.html                  301
+/distributeur                   /rejoindre-equipe.html                  301
+/opportunite                    /rejoindre-equipe.html                  301
+/mentions-legales               /mentions-legales.html                  301
+/legal                          /mentions-legales.html                  301
+/politique-de-confidentialite   /politique-confidentialite.html         301
+/confidentialite                /politique-confidentialite.html         301
+/rgpd                           /politique-confidentialite.html         301
+
+# ── Fallback SPA (clean URLs sans extension) ────────────────
+# Netlify sert déjà les fichiers .html sans extension
+# si "Pretty URLs" est activé dans les settings du site.
+
+# ── 404 ─────────────────────────────────────────────────────
+/*                              /404.html                               404

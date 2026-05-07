@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | Blog OptimumH24</title>
+  <meta name="description" content="Blog OptimumH24 — Nutrition & bien-être en Polynésie française.">
+  <link rel="canonical" href="https://www.optimumh24.com/blog/article.html">
+  <link rel="icon" href="/assets/img/logo/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages/blog.css">
+  <!-- OG tags populated dynamically -->
+  <meta property="og:type" content="article">
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/443060039.js"></script>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main id="main-content">
+
+  <!-- Hero populated by JS -->
+  <div id="article-hero-wrap">
+    <div class="article-loading" aria-live="polite" aria-label="Chargement de l'article">
+      <p>Chargement de l'article…</p>
+    </div>
+  </div>
+
+  <!-- Body populated by JS -->
+  <div id="article-body-wrap"></div>
+
+  <!-- Related articles -->
+  <section class="section section--white" aria-labelledby="related-title" id="related-section" style="display:none">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__eyebrow">Pour aller plus loin</span>
+        <h2 class="section__title" id="related-title">Articles similaires</h2>
+      </div>
+      <div class="related-grid" id="related-grid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" aria-label="CTA">
+    <div class="container">
+      <div class="svc-cta-banner reveal">
+        <div class="svc-cta-banner__body">
+          <h2 class="svc-cta-banner__title">Prêt·e à démarrer votre programme&nbsp;?</h2>
+          <p class="svc-cta-banner__sub">Un bilan bien-être offert pour analyser votre situation et définir votre objectif avec votre coach OptimumH24.</p>
+        </div>
+        <div class="svc-cta-banner__actions">
+          <a href="/services/bilan-forme.html" class="btn btn--white btn--lg">🎯 Bilan offert</a>
+          <a href="/blog/" class="btn btn--outline-white btn--lg">← Retour au blog</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/sanity.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const heroWrap = document.getElementById('article-hero-wrap');
+  const bodyWrap = document.getElementById('article-body-wrap');
+  const params   = new URLSearchParams(window.location.search);
+  const slug     = params.get('slug');
+
+  if (!slug) {
+    heroWrap.innerHTML = `<div style="text-align:center;padding:4rem"><h1>Article introuvable</h1><a href="/blog/" class="btn btn--primary" style="margin-top:1.5rem">← Retour au blog</a></div>`;
+    return;
+  }
+
+  function renderArticle(post) {
+    // Update document meta
+    document.title = post.title + ' | Blog OptimumH24';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && post.excerpt) metaDesc.setAttribute('content', post.excerpt);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = 'https://www.optimumh24.com/blog/article.html?slug=' + encodeURIComponent(slug);
+
+    const cat      = post.categories && post.categories[0] ? post.categories[0].title : 'Blog';
+    const dateStr  = Sanity.formatDate(post.publishedAt);
+    const readTime = post.estimatedReadingTime
+      ? post.estimatedReadingTime + ' min'
+      : Sanity.readingTime(post.body);
+    const coverUrl = post.coverRef ? Sanity.imageUrl(post.coverRef, 1200, 600) : null;
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareTitle = encodeURIComponent(post.title);
+
+    // Render hero
+    heroWrap.innerHTML = `
+      <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Fil d'Ariane" style="margin-bottom:var(--space-5)">
+            <a href="/index.html" style="color:rgba(255,255,255,.7)">Accueil</a>
+            <span style="color:rgba(255,255,255,.4);margin:0 .4em">›</span>
+            <a href="/blog/" style="color:rgba(255,255,255,.7)">Blog</a>
+            <span style="color:rgba(255,255,255,.4);margin:0 .4em">›</span>
+            <span style="color:#fff" aria-current="page">${cat}</span>
+          </nav>
+          <span class="article-hero__cat">${cat}</span>
+          <h1 class="article-hero__title" id="article-title">${post.title}</h1>
+          <div class="article-hero__meta">
+            <span>📅 ${dateStr}</span>
+            <span class="article-hero__meta-sep">·</span>
+            <span>⏱ ${readTime} de lecture</span>
+            ${post.author ? `<span class="article-hero__meta-sep">·</span><span>✍️ ${post.author.name}</span>` : ''}
+          </div>
+        </div>
+      </section>`;
+
+    // Cover image
+    const coverHtml = coverUrl
+      ? `<section class="article-cover"><div class="container"><div class="article-cover__img"><img src="${coverUrl}" alt="${post.title}" width="1200" height="600" loading="eager"></div></div></section>`
+      : '';
+
+    // Build ToC from h2 headings in body
+    let tocItems = '';
+    if (post.body) {
+      const headings = (post.body || []).filter(b => b.style === 'h2' && b.children);
+      if (headings.length > 1) {
+        tocItems = headings.map((h, i) => {
+          const text = (h.children || []).map(c => c.text || '').join('');
+          const id   = 'heading-' + i;
+          return `<li><a href="#${id}" class="toc-list__link">${text}</a></li>`;
+        }).join('');
+      }
+    }
+
+    // Render body HTML with heading IDs
+    let bodyHtml = '';
+    if (post.body) {
+      bodyHtml = Sanity.portableTextToHtml(post.body);
+      // Add IDs to h2 tags
+      let hIdx = 0;
+      bodyHtml = bodyHtml.replace(/<h2>/g, () => `<h2 id="heading-${hIdx++}">`);
+    } else if (post.excerpt) {
+      // Fallback: show excerpt as body
+      bodyHtml = `<p>${post.excerpt}</p>`;
+    }
+
+    bodyWrap.innerHTML = `
+      ${coverHtml}
+      <div class="section" style="padding-top:${coverUrl ? '0' : 'var(--space-12)'}">
+        <div class="container">
+          <div class="article-layout">
+            <article class="article-body" id="article-body">
+              ${bodyHtml}
+              <hr>
+              <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Cet article vous a été utile ? Partagez-le avec vos proches ou contactez votre coach OptimumH24 au <a href="tel:+68988851938">+689 88 85 19 38</a>.</p>
+            </article>
+            <aside class="article-sidebar">
+              ${tocItems ? `
+              <div class="article-sidebar__card">
+                <div class="article-sidebar__title">Dans cet article</div>
+                <ul class="toc-list">${tocItems}</ul>
+              </div>` : ''}
+              <div class="article-sidebar__card">
+                <div class="article-sidebar__title">Partager</div>
+                <div class="share-btns">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Partager sur Facebook">📘 Facebook</a>
+                  <a href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Partager sur WhatsApp">💬 WhatsApp</a>
+                </div>
+              </div>
+              <div class="article-sidebar__card" style="background:var(--color-primary);color:#fff">
+                <div style="font-weight:800;margin-bottom:var(--space-2)">🎯 Bilan offert</div>
+                <p style="font-size:var(--text-sm);color:rgba(255,255,255,.85);margin-bottom:var(--space-4)">30 min avec votre coach pour analyser votre situation et définir votre programme.</p>
+                <a href="/services/bilan-forme.html" class="btn btn--white" style="width:100%;justify-content:center;font-size:var(--text-sm)">Réserver gratuitement</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>`;
+
+    // Schema.org Article
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      'headline': post.title,
+      'description': post.excerpt || '',
+      'datePublished': post.publishedAt,
+      'publisher': { '@type': 'Organization', 'name': 'OptimumH24', 'url': 'https://www.optimumh24.com' },
+      'url': canonical ? canonical.href : window.location.href,
+    };
+    if (coverUrl) schema.image = coverUrl;
+    if (post.author) schema.author = { '@type': 'Person', 'name': post.author.name };
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(schema);
+    document.head.appendChild(s);
+  }
+
+  function renderFallback(slug) {
+    const post = Sanity.FALLBACK_POSTS.find(p => p.slug === slug);
+    if (!post) {
+      heroWrap.innerHTML = `<div style="text-align:center;padding:4rem"><h1>Article introuvable</h1><a href="/blog/" class="btn btn--primary" style="margin-top:1.5rem">← Retour au blog</a></div>`;
+      return;
+    }
+    renderArticle({ ...post, body: null });
+  }
+
+  // Load from Sanity, fallback to static
+  Sanity.getPost(slug)
+    .then(post => {
+      if (!post) return renderFallback(slug);
+      renderArticle(post);
+      // Load related posts
+      Sanity.getLatestPosts().then(posts => {
+        const related = (posts || []).filter(p => p.slug !== slug).slice(0, 3);
+        if (related.length === 0) return;
+        const section = document.getElementById('related-section');
+        const relGrid = document.getElementById('related-grid');
+        if (section && relGrid) {
+          section.style.display = '';
+          relGrid.innerHTML = related.map(rp => {
+            const rCat  = rp.categories && rp.categories[0] ? rp.categories[0].title : 'Blog';
+            const rImg  = rp.coverRef ? Sanity.imageUrl(rp.coverRef, 500, 280) : null;
+            return `
+              <a href="/blog/article.html?slug=${encodeURIComponent(rp.slug)}" class="blog-card reveal" aria-label="${rp.title}">
+                <div class="blog-card__img-wrap">
+                  ${rImg ? `<img src="${rImg}" alt="${rp.title}" loading="lazy">` : `<div class="blog-card__img-placeholder">${rp.emoji || '📝'}</div>`}
+                  <span class="blog-card__cat-badge">${rCat}</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__meta"><span>${Sanity.formatDate(rp.publishedAt)}</span></div>
+                  <h3 class="blog-card__title" style="font-size:var(--text-lg)">${rp.title}</h3>
+                  <span class="blog-card__cta">Lire →</span>
+                </div>
+              </a>`;
+          }).join('');
+        }
+      }).catch(() => {});
+    })
+    .catch(() => renderFallback(slug));
+
+})();
+</script>
+</body>
+</html>

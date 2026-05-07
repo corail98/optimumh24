@@ -1,0 +1,54 @@
+{
+  "products": [
+    {
+      "id": "formula-1-vanille",
+      "nom": "Formula 1 Repas Équilibré — Vanille",
+      "categorie": "perte-poids",
+      "prix_xpf": 5500,
+      "prix_eur": 46,
+      "description": "Shake nutritionnel vanille crémeuse remplaçant un repas complet. 21 g de protéines végétales, 24 vitamines et minéraux, seulement 220 kcal par portion. Base incontournable des programmes perte et contrôle du poids.",
+      "image": "assets/img/products/formula-1-vanille.jpg",
+      "stock": 18
+    },
+    {
+      "id": "formula-1-chocolat",
+      "nom": "Formula 1 Repas Équilibré — Chocolat",
+      "categorie": "perte-poids",
+      "prix_xpf": 5500,
+      "prix_eur": 46,
+      "description": "Shake nutritionnel chocolat intense remplaçant un repas complet. 21 g de protéines végétales, 24 vitamines et minéraux, seulement 220 kcal par portion. Idéal pour les personnes cherchant à perdre du poids sans se priver.",
+      "image": "assets/img/products/formula-1-chocolat.jpg",
+      "stock": 20
+    },
+    {
+      "id": "thermoplus",
+      "nom": "Thermoplus",
+      "categorie": "perte-poids",
+      "prix_xpf": 3800,
+      "prix_eur": 32,
+      "description": "Complément à base de plantes (thé vert, guarana, orange amère) formulé pour soutenir le métabolisme et favoriser la thermogenèse naturelle. S'utilise en complément du programme Formula 1 pour optimiser la perte de poids.",
+      "image": "assets/img/products/thermoplus.jpg",
+      "stock": 15
+    },
+    {
+      "id": "rebuild-strength",
+      "nom": "Rebuild Strength H24",
+      "categorie": "nutrition-sportive",
+      "prix_xpf": 8500,
+      "prix_eur": 71,
+      "description": "Shake de récupération post-entraînement certifié Informed Sport. 24 g de protéines (lactosérum + caséine) et créatine monohydrate pour reconstruire et fortifier la masse musculaire. Conçu pour les sportifs exigeants.",
+      "image": "assets/img/products/rebuild-strength.jpg",
+      "stock": 17
+    },
+    {
+      "id": "niteworks",
+      "nom": "Niteworks",
+      "categorie": "nutrition-sportive",
+      "prix_xpf": 7200,
+      "prix_eur": 60,
+      "description": "Formule brevetée à base de L-arginine et L-citrulline favorisant la production naturelle d'oxyde nitrique. Soutient la circulation sanguine, l'endurance et la récupération cardiovasculaire. Prise le soir avant le coucher.",
+      "image": "assets/img/products/niteworks.jpg",
+      "stock": 16
+    }
+  ]
+}

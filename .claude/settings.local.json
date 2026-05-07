@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.optimumh24.com)",
+      "Bash(xargs sed *)",
+      "Read(//Users/admin/Desktop/**)",
+      "Bash(zip -r optimumh24.zip optimumh24/)"
+    ]
+  }
+}

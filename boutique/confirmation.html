@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande confirmée ! | OptimumH24</title>
+  <meta name="description" content="Merci pour votre commande OptimumH24 — instructions de paiement et détails de récupération.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/img/logo/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages/boutique.css">
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/443060039.js"></script>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main id="main-content" id="confirmation-main">
+
+  <!-- Hero -->
+  <section class="confirmation-hero" aria-labelledby="conf-title">
+    <div class="container">
+      <div class="confirmation-hero__icon" aria-hidden="true">✅</div>
+      <h1 class="confirmation-hero__title" id="conf-title">Commande enregistrée !</h1>
+      <p class="confirmation-hero__sub">
+        Référence <strong id="conf-order-ref">–</strong> · Confirmé à <strong id="conf-email">–</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <div id="confirmation-main">
+    <div class="section">
+      <div class="container">
+        <div class="confirmation-layout">
+
+          <!-- Left column -->
+          <div>
+
+            <!-- Payment instructions -->
+            <div class="confirmation-card">
+              <div class="confirmation-card__header">
+                <div class="confirmation-card__header-icon" style="background:var(--color-primary-light)">💳</div>
+                Instructions de paiement
+              </div>
+              <div class="confirmation-card__body">
+                <div id="payment-instructions">
+                  <!-- Populated by boutique.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery / pickup info -->
+            <div class="confirmation-card">
+              <div class="confirmation-card__header">
+                <div class="confirmation-card__header-icon" style="background:var(--color-success-bg)">📦</div>
+                Récupération de votre commande
+              </div>
+              <div class="confirmation-card__body">
+                <div id="delivery-info">
+                  <!-- Populated by boutique.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Next steps -->
+            <div class="confirmation-card">
+              <div class="confirmation-card__header">
+                <div class="confirmation-card__header-icon" style="background:#fff8e6">🗺️</div>
+                Et maintenant ?
+              </div>
+              <div class="confirmation-card__body">
+                <ul class="next-steps">
+                  <li class="next-step">
+                    <div class="next-step__icon">📧</div>
+                    <div>
+                      <div class="next-step__label">Email de confirmation</div>
+                      <div class="next-step__sub">Vérifiez votre boîte de réception (et les spams) pour l'email de confirmation avec le récapitulatif complet.</div>
+                    </div>
+                  </li>
+                  <li class="next-step">
+                    <div class="next-step__icon">💰</div>
+                    <div>
+                      <div class="next-step__label">Effectuez le paiement</div>
+                      <div class="next-step__sub">Suivez les instructions de paiement ci-dessus pour valider définitivement votre commande.</div>
+                    </div>
+                  </li>
+                  <li class="next-step">
+                    <div class="next-step__icon">📱</div>
+                    <div>
+                      <div class="next-step__label">Notification de préparation</div>
+                      <div class="next-step__sub">Vous recevrez un SMS/email dès que votre commande est prête à être récupérée ou expédiée.</div>
+                    </div>
+                  </li>
+                  <li class="next-step">
+                    <div class="next-step__icon">🙋</div>
+                    <div>
+                      <div class="next-step__label">Besoin d'aide ?</div>
+                      <div class="next-step__sub">Contactez-nous sur WhatsApp au <a href="https://wa.me/68988851938" target="_blank" rel="noopener" style="color:var(--color-primary)">+689 88 85 19 38</a> ou par email à <a href="mailto:contact@optimumh24.com" style="color:var(--color-primary)">contact@optimumh24.com</a>.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-4)">
+              <a href="/boutique/" class="btn btn--outline-primary">← Retour à la boutique</a>
+              <a href="/index.html" class="btn btn--ghost">Accueil OptimumH24</a>
+            </div>
+
+          </div>
+
+          <!-- Right column: Order recap -->
+          <aside>
+            <div class="order-recap">
+              <div class="order-recap__header">Récapitulatif de commande</div>
+              <div class="order-recap__items" id="recap-items">
+                <!-- Populated by boutique.js -->
+              </div>
+              <div class="order-recap__total">
+                <span>Total</span>
+                <span id="recap-total">–</span>
+              </div>
+              <div class="order-ref" id="recap-ref">–</div>
+            </div>
+
+            <!-- Coach card -->
+            <div style="background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5);margin-top:var(--space-5)">
+              <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)">
+                <div style="width:3rem;height:3rem;border-radius:50%;background:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem">👋</div>
+                <div>
+                  <div style="font-weight:800;font-size:var(--text-sm)">Votre coach OptimumH24</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-text-muted)">Disponible 7j/7</div>
+                </div>
+              </div>
+              <p style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-4)">Une question sur vos produits ou votre programme ? Votre coach est disponible pour vous accompagner.</p>
+              <a href="https://wa.me/68988851938" target="_blank" rel="noopener" class="btn btn--primary" style="width:100%;justify-content:center;font-size:var(--text-sm)">
+                💬 WhatsApp Coach
+              </a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/boutique.js"></script>
+</body>
+</html>

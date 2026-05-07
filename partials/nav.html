@@ -1,0 +1,187 @@
+<header class="site-header" id="site-header">
+  <div class="container">
+    <div class="site-header__inner">
+
+      <!-- Logo -->
+      <a href="/index.html" class="site-logo" aria-label="OptimumH24 — Accueil">
+        <div class="site-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+            <path d="M20 4C11.163 4 4 11.163 4 20s7.163 16 16 16 16-7.163 16-16S28.837 4 20 4zm0 5.5c5.799 0 10.5 4.701 10.5 10.5S25.799 30.5 20 30.5 9.5 25.799 9.5 20 14.201 9.5 20 9.5zm0 3.5a7 7 0 100 14 7 7 0 000-14z" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="site-logo__text">Optimum<span>H24</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="site-nav" aria-label="Navigation principale">
+
+        <div class="site-nav__item">
+          <a href="/index.html" class="site-nav__link" data-nav="home">Accueil</a>
+        </div>
+
+        <div class="site-nav__item">
+          <a href="/a-propos.html" class="site-nav__link" data-nav="apropos">À propos</a>
+        </div>
+
+        <!-- Programmes dropdown -->
+        <div class="site-nav__item" data-dropdown>
+          <button class="site-nav__link" aria-expanded="false" aria-haspopup="true" data-nav="programmes">
+            Programmes
+            <svg class="site-nav__chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 011.06 0L10 11.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 9.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <div class="site-nav__dropdown" role="menu">
+            <a href="/programmes/index.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-bg-alt)">🎯</span>
+              <span>Tous les programmes</span>
+            </a>
+            <hr>
+            <a href="/programmes/perte-de-poids.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-perte-poids-bg)">🔥</span>
+              <span>Perte de poids</span>
+            </a>
+            <a href="/programmes/controle-de-poids.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-controle-poids-bg)">⚖️</span>
+              <span>Contrôle du poids</span>
+            </a>
+            <a href="/programmes/nutrition-sportive.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-nutrition-sportive-bg)">💪</span>
+              <span>Nutrition sportive</span>
+            </a>
+            <a href="/programmes/wedo-transformation.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-wedo-bg)">✨</span>
+              <span>WeDo Transformation</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services dropdown -->
+        <div class="site-nav__item" data-dropdown>
+          <button class="site-nav__link" aria-expanded="false" aria-haspopup="true" data-nav="services">
+            Services
+            <svg class="site-nav__chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 011.06 0L10 11.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 9.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <div class="site-nav__dropdown" role="menu">
+            <a href="/services/index.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-bg-alt)">🧩</span>
+              <span>Tous les services</span>
+            </a>
+            <hr>
+            <a href="/services/bilan-forme.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-success-bg)">📊</span>
+              <span>Bilan Forme</span>
+            </a>
+            <a href="/services/coaching-a-distance.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-primary-light)">🖥️</span>
+              <span>Coaching à distance</span>
+            </a>
+            <a href="/services/team-member-vip.html" class="site-nav__dropdown-link" role="menuitem">
+              <span class="site-nav__dropdown-icon" style="background:var(--color-wedo-bg)">⭐</span>
+              <span>Team Member VIP</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="site-nav__item">
+          <a href="/boutique/index.html" class="site-nav__link" data-nav="boutique">Boutique</a>
+        </div>
+
+        <div class="site-nav__item">
+          <a href="/blog/index.html" class="site-nav__link" data-nav="blog">Blog</a>
+        </div>
+
+        <div class="site-nav__item">
+          <a href="/contact.html" class="site-nav__link" data-nav="contact">Contact</a>
+        </div>
+
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="site-nav-actions">
+        <!-- Cart icon (boutique) -->
+        <a href="/boutique/panier.html" class="btn btn--ghost btn--icon" aria-label="Mon panier" id="nav-cart-btn" style="position:relative">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="nav-cart-count" id="nav-cart-count" aria-label="articles dans le panier" style="display:none;position:absolute;top:-4px;right:-4px;min-width:1.25rem;height:1.25rem;background:var(--color-coral);color:#fff;font-size:0.65rem;font-weight:700;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 3px;line-height:1"></span>
+        </a>
+
+        <a href="/services/bilan-forme.html" class="btn btn--primary btn--sm btn--bilan">
+          Bilan offert
+        </a>
+
+        <a href="#" class="btn btn--blue btn--sm" style="display:none" aria-label="Espace membre">
+          Espace membre
+        </a>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.site-header__inner -->
+  </div><!-- /.container -->
+</header>
+
+<!-- Mobile Navigation -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile" aria-hidden="true">
+
+  <a href="/index.html" class="mobile-nav__link" data-nav="home">Accueil</a>
+  <a href="/a-propos.html" class="mobile-nav__link" data-nav="apropos">À propos</a>
+
+  <!-- Programmes accordion -->
+  <div class="mobile-nav__group" data-accordion>
+    <div class="mobile-nav__group-header" role="button" tabindex="0" aria-expanded="false">
+      Programmes
+      <svg class="mobile-nav__group-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 011.06 0L10 11.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 9.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <div class="mobile-nav__sub">
+      <a href="/programmes/index.html" class="mobile-nav__sub-link">🎯 Tous les programmes</a>
+      <a href="/programmes/perte-de-poids.html" class="mobile-nav__sub-link">🔥 Perte de poids</a>
+      <a href="/programmes/controle-de-poids.html" class="mobile-nav__sub-link">⚖️ Contrôle du poids</a>
+      <a href="/programmes/nutrition-sportive.html" class="mobile-nav__sub-link">💪 Nutrition sportive</a>
+      <a href="/programmes/wedo-transformation.html" class="mobile-nav__sub-link">✨ WeDo Transformation</a>
+    </div>
+  </div>
+
+  <!-- Services accordion -->
+  <div class="mobile-nav__group" data-accordion>
+    <div class="mobile-nav__group-header" role="button" tabindex="0" aria-expanded="false">
+      Services
+      <svg class="mobile-nav__group-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 011.06 0L10 11.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 9.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <div class="mobile-nav__sub">
+      <a href="/services/index.html" class="mobile-nav__sub-link">🧩 Tous les services</a>
+      <a href="/services/bilan-forme.html" class="mobile-nav__sub-link">📊 Bilan Forme</a>
+      <a href="/services/coaching-a-distance.html" class="mobile-nav__sub-link">🖥️ Coaching à distance</a>
+      <a href="/services/team-member-vip.html" class="mobile-nav__sub-link">⭐ Team Member VIP</a>
+    </div>
+  </div>
+
+  <a href="/boutique/index.html" class="mobile-nav__link" data-nav="boutique">Boutique</a>
+  <a href="/blog/index.html" class="mobile-nav__link" data-nav="blog">Blog</a>
+  <a href="/rejoindre-equipe.html" class="mobile-nav__link" data-nav="rejoindre">Rejoindre l'équipe</a>
+  <a href="/faq.html" class="mobile-nav__link" data-nav="faq">FAQ</a>
+  <a href="/contact.html" class="mobile-nav__link" data-nav="contact">Contact</a>
+
+  <div class="mobile-nav__cta">
+    <a href="/services/bilan-forme.html" class="btn btn--primary w-full" style="width:100%;justify-content:center">
+      🎯 Demander mon bilan offert
+    </a>
+    <div style="height:var(--space-3)"></div>
+    <a href="/boutique/panier.html" class="btn btn--ghost w-full" style="width:100%;justify-content:center">
+      🛒 Mon panier
+    </a>
+  </div>
+
+</nav>
